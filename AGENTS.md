@@ -46,3 +46,17 @@
 6. `tester` + `docs` ตามหลังโค้ดเสร็จ (หรือขนานถ้า contract นิ่ง)
 7. งานอิสระหลายงาน (คนละพาธ) แจกขนานได้เลย เช่น bug UI + migration ฮับ + แก้คู่มือ
 8. ผลที่ได้กลับมาสรุปให้ผู้ใช้สั้นๆ — ห้ามทำซ้ำงานที่แจกไปแล้ว
+
+## GitHub Actions — ห้ามเกินโควต้าฟรี (บังคับ)
+
+ทุก agent ห้ามทำให้ใช้นาที Actions เกินโควต้าฟรีของบัญชี — ถ้าเกินจะเสียเงิน
+
+1. **รันเทสในเครื่องก่อนเสมอ** — CI มีไว้ยืนยัน ไม่ใช่ที่ลองผิดลองถูก (`python tests/test_quick.py` · aihub `npm run ci:local`)
+2. **runner ใช้ `ubuntu-latest` เท่านั้น** — ห้าม macOS/Windows (นาทีละหลายเท่า) · ห้าม `matrix` หลายเวอร์ชัน
+3. **ห้ามเพิ่ม trigger** ที่ทำให้รันบ่อยขึ้น: `schedule` · `push` ทุก branch · `pull_request_target` · aihubproject รันมือ (`workflow_dispatch`) เท่านั้น
+4. **ทุก job ต้องมี `timeout-minutes`** (≤15) และ workflow ต้องมี `concurrency: cancel-in-progress: true`
+5. **ข้ามเมื่อแก้แต่เอกสาร** — `paths-ignore` สำหรับ `docs/**` `**/*.md`
+6. **ห้าม re-run วน** — CI ล้ม: อ่าน log (`gh run view --log-failed`) แก้ในเครื่อง ผ่านแล้วค่อย push ครั้งเดียว · ห้าม `gh run rerun` ซ้ำเกิน 1 ครั้ง
+7. **ก่อนสั่งรัน/เพิ่ม workflow** ดูยอดใช้เดือนนี้ที่ GitHub → Settings → Billing — ใกล้เต็ม (≥80%) ให้หยุดแล้วถามผู้ใช้
+8. **แก้ไฟล์ใน `.github/workflows/`** ต้องบอกผู้ใช้ทุกครั้งว่าจะใช้นาทีเพิ่มหรือลด
+
