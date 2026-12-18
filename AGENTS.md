@@ -51,7 +51,7 @@
 
 ทุก agent ห้ามทำให้ใช้นาที Actions เกินโควต้าฟรีของบัญชี — ถ้าเกินจะเสียเงิน
 
-1. **รันเทสในเครื่องก่อนเสมอ** — CI มีไว้ยืนยัน ไม่ใช่ที่ลองผิดลองถูก (`python tests/test_quick.py` · aihub `npm run ci:local`)
+1. **CI หลักคือในเครื่อง** — `bash script/ci_local.sh` (ทั้งคู่) · `thaisnap` / `aihub` เฉพาะตัว · ต้องผ่านก่อน push/merge ทุกครั้ง · GitHub Actions เป็นแค่ตัวเสริม (รันไม่ได้ก็ใช้ผลในเครื่อง)
 2. **runner ใช้ `ubuntu-latest` เท่านั้น** — ห้าม macOS/Windows (นาทีละหลายเท่า) · ห้าม `matrix` หลายเวอร์ชัน
 3. **ห้ามเพิ่ม trigger** ที่ทำให้รันบ่อยขึ้น: `schedule` · `push` ทุก branch · `pull_request_target` · aihubproject รันมือ (`workflow_dispatch`) เท่านั้น
 4. **ทุก job ต้องมี `timeout-minutes`** (≤15) และ workflow ต้องมี `concurrency: cancel-in-progress: true`
