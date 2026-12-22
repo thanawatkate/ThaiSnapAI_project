@@ -24,6 +24,17 @@
 | `skills/diecut-show-new/SKILL.md` | ไดคัท `product_crop` `latest_path` |
 | `skills/cutout-warmup/SKILL.md` | FastAPI lifespan rembg `/health` |
 
+## ลำดับความสำคัญของสกิล (superpowers)
+
+ปลั๊กอิน `superpowers` (obra) เปิดไว้ใน `.claude/settings.json` — ใช้ได้ แต่ถ้าคำสั่งขัดกัน ให้เชื่อตามลำดับนี้:
+
+1. คำสั่งผู้ใช้ในแชต
+2. `AGENTS.md` (ไฟล์นี้)
+3. สกิลโปรเจกต์ `skills/` (เช่น `test-verify` `clean-arch` `token-lean`)
+4. สกิล superpowers
+
+ตัวอย่าง: superpowers สั่ง TDD/เขียนแผนยาว แต่ `test-verify` หรือ `token-lean` สั่งต่างออกไป → ทำตามสกิลโปรเจกต์ · กฎ GitHub Actions ด้านล่างห้ามข้ามเด็ดขาด
+
 ## ทีม agent (`.claude/agents/`)
 
 | agent | โมเดล | เจ้าของพาธ |
