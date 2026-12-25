@@ -1,13 +1,10 @@
 {
-  "extraKnownMarketplaces": {
-    "superpowers-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "obra/superpowers-marketplace"
-      }
-    }
-  },
   "enabledPlugins": {
-    "superpowers@superpowers-marketplace": true
-  }
+    "playwright@anthropic-plugin-directory": true,
+    "canva@anthropic-plugin-directory": true,
+    "animation-studio@anthropic-plugin-directory": true,
+    "superpowers@anthropic-plugin-directory": true,
+    "frontend-design@anthropic-plugin-directory": true
+  },
+  "extraKnownMarketplaces": {}
 }
